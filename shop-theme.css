@@ -49,3 +49,108 @@ footer{background:linear-gradient(120deg,#0d172d,#172b50);border-top:3px solid v
 @keyframes dnCartFocus{0%,100%{box-shadow:var(--dn-shadow)}35%{box-shadow:0 0 0 4px #f5b94266,0 18px 45px #17233a18}}
 @media(max-width:760px){.grid{gap:11px}.product{border-radius:16px}.product .body{padding:10px}.dn-cart-shortcut{padding:8px 11px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* DealNexa BD — Premium responsive theme */
+:root{--dn-ink:#111b31;--dn-navy:#101a32;--dn-gold:#f5b942;--dn-gold2:#ffe1a0;--dn-mint:#29c6a5;--dn-muted:#68758b;--dn-line:#e7ebf2;--dn-shadow:0 16px 42px rgba(16,26,50,.10)}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:radial-gradient(circle at 90% 0%,#fff4dc 0,transparent 28%),#f5f7fb;color:var(--dn-ink);font-family:system-ui,"Noto Sans Bengali",sans-serif}
+.wrap{width:min(1160px,94%)}
+header{position:sticky;top:0;z-index:100;background:rgba(12,22,43,.94);backdrop-filter:blur(14px);border-bottom:1px solid #ffffff1c;box-shadow:0 8px 28px #0c162b24}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px}
+.brand{font-size:clamp(21px,4vw,27px);letter-spacing:-.7px}.brand span{color:var(--dn-gold)}
+.dn-cart-shortcut{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:750;padding:9px 13px;border:1px solid #ffffff35;border-radius:999px;background:#ffffff12;transition:transform .2s,background .2s}
+.dn-cart-shortcut:active{transform:scale(.95)}
+.dn-cart-shortcut b{display:grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:50px;background:var(--dn-gold);color:#17213a;font-size:12px}
+.dn-pop{animation:dnPop .38s cubic-bezier(.2,1.5,.5,1)}
+.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 85% 20%,#ffffff2b 0 2px,transparent 3px),linear-gradient(120deg,#0e1931,#1b376b 58%,#345bb1);padding:clamp(34px,7vw,68px) 0;color:#fff}
+.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff20;border-radius:50%;right:-80px;top:-105px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff06;pointer-events:none}
+.hero h1{font-size:clamp(30px,6vw,48px);letter-spacing:-1.2px;animation:dnRise .65s both}.hero p{font-size:clamp(14px,3vw,18px);line-height:1.8;animation:dnRise .8s both}
+main.wrap{padding-top:10px;padding-bottom:28px}
+main h2{font-size:clamp(21px,4vw,28px);letter-spacing:-.4px}
+.grid{gap:clamp(10px,2vw,20px)}
+.product{position:relative;border:1px solid #e7eaf1;border-radius:20px;box-shadow:var(--dn-shadow);transition:transform .28s,box-shadow .28s,border-color .28s;animation:dnCardIn .55s both}
+.product:hover{transform:translateY(-5px);box-shadow:0 22px 48px #14213d1c;border-color:#f0d59c}
+.product img{background:linear-gradient(135deg,#f2f4f8,#e8edf5);transition:transform .45s}
+.product:hover img{transform:scale(1.025)}
+.product .body{padding:clamp(11px,2vw,17px)}
+.product h3{line-height:1.45;color:#17233d}
+.product .tag{display:inline-flex;background:#fff3d8;color:#8b5b08;font-weight:750;letter-spacing:.15px}
+.product .price{color:#173e91;font-size:clamp(19px,4vw,23px)}
+.product select,select,input,textarea{border:1px solid #dce3ee;border-radius:12px;min-height:44px;outline:none;transition:border-color .2s,box-shadow .2s}
+.product select:focus,select:focus,input:focus,textarea:focus{border-color:#315fc0;box-shadow:0 0 0 3px #315fc01a}
+button{cursor:pointer;background:linear-gradient(135deg,#173d88,#2b60c5);border-radius:12px;min-height:44px;box-shadow:0 7px 16px #1d4a9c22;transition:transform .18s,filter .18s,box-shadow .18s}
+button:hover{filter:brightness(1.08);box-shadow:0 10px 22px #1d4a9c35}
+button:active{transform:scale(.97)}
+button.dn-added{animation:dnButtonSuccess .55s}
+.panel{border:1px solid #e6eaf1;border-radius:20px;box-shadow:var(--dn-shadow);padding:clamp(15px,3vw,24px)}
+#order h2:before{content:"";display:inline-block;width:5px;height:24px;background:var(--dn-gold);border-radius:5px;margin-right:10px;vertical-align:-4px}
+.cartline{align-items:center;line-height:1.55;gap:12px}
+.cartline button{background:#fff0f0;color:#c13c48;box-shadow:none;min-height:32px}
+.total{color:#153c8d;padding-top:12px}
+.notice{border-radius:14px;line-height:1.7}
+footer{background:linear-gradient(120deg,#0d172d,#172b50);border-top:3px solid var(--dn-gold)}
+.dn-toast{position:fixed;left:50%;bottom:24px;z-index:10010;display:flex;align-items:center;gap:12px;width:min(92vw,360px);padding:14px 17px;border:1px solid #bdebdc;border-radius:16px;background:#f0fff8;color:#135d45;box-shadow:0 18px 48px #061a1530;opacity:0;transform:translate(-50%,24px) scale(.94);pointer-events:none;transition:opacity .25s,transform .25s}
+.dn-toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
+.dn-toast-check{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:#20b981;color:#fff;font-size:22px;font-weight:900;box-shadow:0 5px 12px #20b98140}
+.dn-toast strong,.dn-toast small{display:block}.dn-toast small{margin-top:2px;color:#397763;font-size:12px}
+.dn-cart-focus{animation:dnCartFocus .75s}
+@keyframes dnRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes dnCardIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes dnPop{0%{transform:scale(1)}45%{transform:scale(1.38)}100%{transform:scale(1)}}
+@keyframes dnButtonSuccess{0%,100%{filter:none}35%{filter:brightness(1.3);transform:scale(1.035)}}
+@keyframes dnCartFocus{0%,100%{box-shadow:var(--dn-shadow)}35%{box-shadow:0 0 0 4px #f5b94266,0 18px 45px #17233a18}}
+@media(max-width:760px){.grid{gap:11px}.product{border-radius:16px}.product .body{padding:10px}.dn-cart-shortcut{padding:8px 11px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* ===== DealNexa BD animated shopping experience ===== */
+body.dn-welcome-open{overflow:hidden}
+.dn-welcome{position:fixed;inset:0;z-index:12000;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 15% 15%,#315caa 0,transparent 38%),linear-gradient(135deg,#09152c,#142b55 58%,#09152c);opacity:1;visibility:visible;transition:opacity .6s ease,visibility .6s}
+.dn-welcome.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.dn-welcome-card{position:relative;overflow:hidden;width:min(540px,100%);padding:clamp(28px,7vw,56px) 24px;text-align:center;color:#fff;border:1px solid #ffffff2c;border-radius:30px;background:linear-gradient(145deg,#ffffff18,#ffffff08);box-shadow:0 30px 90px #0006;backdrop-filter:blur(18px);animation:dnWelcomeIn .8s cubic-bezier(.2,.8,.2,1) both}
+.dn-welcome-card:before{content:"";position:absolute;inset:-1px;background:linear-gradient(115deg,transparent 25%,#ffffff12 48%,transparent 70%);transform:translateX(-100%);animation:dnShine 3.8s 1s infinite;pointer-events:none}
+.dn-welcome-logo{position:relative;display:flex;align-items:center;justify-content:center;gap:11px;font-size:clamp(23px,5vw,30px);font-weight:900;letter-spacing:-.8px;animation:dnRise .7s .15s both}
+.dn-welcome-logo>span:last-child>span{color:var(--dn-gold)}
+.dn-logo-bag{display:grid;place-items:center;width:43px;height:43px;border:2px solid var(--dn-gold);border-radius:13px;color:var(--dn-gold);font-size:23px;box-shadow:0 0 24px #f5b94235;animation:dnBagFloat 2.8s ease-in-out infinite}
+.dn-welcome-orbit{position:relative;width:118px;height:118px;margin:26px auto 18px;border:1px solid #ffffff36;border-radius:50%;animation:dnOrbit 12s linear infinite}
+.dn-welcome-orbit:before,.dn-welcome-orbit:after{content:"";position:absolute;inset:13px;border:1px dashed #f5b94288;border-radius:50%}
+.dn-welcome-orbit:after{inset:28px;border-style:solid;border-color:#ffffff45}
+.dn-welcome-orbit i{position:absolute;top:7px;left:52px;width:10px;height:10px;border-radius:50%;background:var(--dn-gold);box-shadow:0 0 16px var(--dn-gold)}
+.dn-welcome-orbit i:nth-child(2){top:auto;left:auto;right:10px;bottom:22px;background:#29c6a5;box-shadow:0 0 16px #29c6a5}
+.dn-welcome-orbit i:nth-child(3){top:54px;left:4px;background:#fff}
+.dn-welcome-kicker{margin:0 0 9px;color:var(--dn-gold2);font-size:11px;font-weight:850;letter-spacing:3px;animation:dnRise .7s .3s both}
+.dn-welcome-card h1{margin:0;font-size:clamp(27px,7vw,39px);animation:dnRise .7s .42s both}
+.dn-welcome-card h1 em{color:var(--dn-gold);font-style:normal}
+.dn-welcome-copy{margin:12px 0 22px;color:#dbe6fa;animation:dnRise .7s .52s both}
+.dn-shop-now{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:18px;width:min(250px,100%);margin:0;padding:15px 22px;border:1px solid #ffe1a0;border-radius:999px;background:linear-gradient(110deg,#f0ae32,#ffda83);color:#17213a;font-size:15px;font-weight:950;letter-spacing:1px;box-shadow:0 0 0 0 #f5b94266,0 12px 30px #0003;animation:dnGlow 2s ease-in-out infinite,dnRise .7s .62s both}
+.dn-shop-now span{font-size:20px;transition:transform .2s}
+.dn-shop-now:hover span{transform:translateX(5px)}
+.dn-welcome-card small{display:block;margin-top:22px;color:#aebdd8;font-size:11px;letter-spacing:.5px}
+.dn-page-loader{position:fixed;inset:0;z-index:11900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;background:#0c1830;color:#fff;font-weight:800;letter-spacing:1px;transition:opacity .4s,visibility .4s}
+.dn-page-loader.is-done{opacity:0;visibility:hidden;pointer-events:none}
+.dn-loader-mark{display:grid;place-items:center;width:48px;height:48px;border:2px solid var(--dn-gold);border-radius:15px;color:var(--dn-gold);font-size:26px;animation:dnBagFloat 1.4s ease-in-out infinite}
+.dn-spinner{width:28px;height:28px;border:3px solid #ffffff30;border-top-color:var(--dn-gold);border-radius:50%;animation:dnSpin .8s linear infinite}
+.dn-announcement{overflow:hidden;background:#f4bd53;color:#17213a;font-size:12px;font-weight:850;white-space:nowrap}
+.dn-announcement-track{display:flex;width:max-content;gap:42px;padding:9px 0;animation:dnTicker 27s linear infinite}
+.dn-announcement-track span{padding-left:24px}
+.dn-announcement:hover .dn-announcement-track{animation-play-state:paused}
+.dn-reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.75,.25,1)}
+.dn-reveal.dn-visible{opacity:1;transform:translateY(0)}
+.product.dn-reveal{animation:none}
+.product img{will-change:transform}
+.product:hover img{transform:scale(1.055)}
+button{position:relative;overflow:hidden}
+.dn-ripple{position:absolute;width:12px;height:12px;border-radius:50%;background:#ffffff80;transform:translate(-50%,-50%) scale(0);animation:dnRipple .58s ease-out forwards;pointer-events:none}
+.dn-whatsapp-float{animation:dnWhatsAppFloat 3s ease-in-out infinite;transition:transform .2s,filter .2s}
+.dn-whatsapp-float:hover{transform:translateY(-4px);filter:brightness(1.06)}
+.dn-cart-shortcut:focus-visible,.dn-shop-now:focus-visible,button:focus-visible{outline:3px solid #f5b942;outline-offset:3px}
+@keyframes dnWelcomeIn{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes dnShine{0%,55%{transform:translateX(-100%)}80%,100%{transform:translateX(100%)}}
+@keyframes dnBagFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+@keyframes dnOrbit{to{transform:rotate(360deg)}}
+@keyframes dnGlow{0%,100%{box-shadow:0 0 0 0 #f5b94255,0 12px 30px #0003}50%{box-shadow:0 0 0 9px #f5b94200,0 12px 34px #f5b94240}}
+@keyframes dnSpin{to{transform:rotate(360deg)}}
+@keyframes dnTicker{to{transform:translateX(-50%)}}
+@keyframes dnRipple{to{transform:translate(-50%,-50%) scale(22);opacity:0}}
+@keyframes dnWhatsAppFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@media(max-width:600px){.dn-welcome-card{border-radius:24px}.dn-welcome-orbit{width:98px;height:98px}.dn-welcome-orbit i:first-child{left:42px}.dn-announcement{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.dn-welcome-card:before,.dn-welcome-orbit,.dn-logo-bag,.dn-shop-now,.dn-loader-mark,.dn-spinner,.dn-announcement-track,.dn-whatsapp-float{animation:none!important}.dn-reveal{opacity:1;transform:none;transition:none}}
