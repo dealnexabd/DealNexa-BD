@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#5b18c9">
+<title>DealNexa BD | Admin Dashboard</title>
+<style>
+:root{
+  --purple:#6415d4;--purple2:#8b35f1;--pink:#e64eb3;--ink:#171333;
+  --muted:#77738e;--bg:#f7f5ff;--line:#e9e2fa;--white:#fff;
+  --shadow:0 12px 35px rgba(66,27,130,.09);--radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:radial-gradient(circle at 12% 0%,#eee5ff 0,transparent 27%),var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.topbar{height:76px;position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-bottom:1px solid #eee8fa;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(14px,3vw,42px);gap:16px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-mark{width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,#7c22e7,#4b0fbd);display:grid;place-items:center;color:#fff;font-size:23px;box-shadow:0 8px 16px #6c25d333}
+.brand-name{font-size:20px;font-weight:900;letter-spacing:-.6px;white-space:nowrap}.brand-name span{color:var(--purple)}
+.brand-sub{font-size:10px;color:#8a849d;letter-spacing:1.3px;font-weight:800}
+.top-actions{display:flex;align-items:center;gap:10px}.admin-chip{background:#f3edff;color:#5f20c4;border:1px solid #e7dafa;border-radius:999px;padding:9px 13px;font-size:12px;font-weight:800}
+.btn{border:0;border-radius:13px;padding:11px 16px;font-weight:800;transition:transform .2s,box-shadow .2s,filter .2s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.03)}.btn:active{transform:scale(.98)}.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.btn-primary{color:#fff;background:linear-gradient(115deg,var(--purple),#932ff1);box-shadow:0 8px 18px #7723d52c}
+.btn-soft{background:#f1eaff;color:#5b19bf}.btn-light{background:#fff;color:#5d20bf;border:1px solid #e6d8fb}.btn-danger{background:#fff0f2;color:#d72850}.btn-small{padding:8px 11px;border-radius:10px;font-size:13px}
+/* Login */
+.login-wrap{min-height:calc(100vh - 76px);display:grid;place-items:center;padding:28px 16px}
+.login-card{width:min(980px,100%);display:grid;grid-template-columns:1.05fr .95fr;background:#fff;border:1px solid #eee6fb;border-radius:30px;overflow:hidden;box-shadow:0 24px 70px #40108617;animation:rise .65s both}
+.login-art{position:relative;min-height:440px;padding:42px;color:#fff;background:linear-gradient(145deg,#351080,#6b1bd0 58%,#b13ce2);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.login-art:before,.login-art:after{content:"";position:absolute;border:1px solid #ffffff28;border-radius:50%;width:330px;height:330px;right:-100px;top:-90px}.login-art:after{width:240px;height:240px;right:90px;top:auto;bottom:-150px}
+.art-title{font-size:34px;line-height:1.16;font-weight:950;max-width:370px;position:relative;z-index:1}.art-title span{color:#ffe36e}.art-note{color:#eee2ff;line-height:1.7;max-width:340px;position:relative;z-index:1}
+.art-basket{font-size:112px;text-align:center;filter:drop-shadow(0 18px 20px #22004a66);animation:float 4s ease-in-out infinite;position:relative;z-index:1}
+.login-form{padding:clamp(26px,5vw,54px);display:flex;flex-direction:column;justify-content:center}.eyebrow{color:var(--purple);font-size:11px;letter-spacing:1.7px;font-weight:900;text-transform:uppercase}.login-form h1{margin:8px 0;font-size:30px;letter-spacing:-1px}.muted{color:var(--muted);font-size:14px;line-height:1.6}
+.field{margin-top:16px}.field label{display:block;font-size:13px;font-weight:850;margin:0 0 7px;color:#38304d}.field input,.field textarea,.field select,.search-input{width:100%;border:1px solid #e5def1;border-radius:13px;padding:13px 14px;background:#fff;color:var(--ink);outline:none;transition:border .2s,box-shadow .2s}.field input:focus,.field textarea:focus,.field select:focus,.search-input:focus{border-color:#9c64ec;box-shadow:0 0 0 4px #8732df16}.login-submit{width:100%;margin-top:22px;padding:14px}
+#loginMessage,#formMessage,#globalMessage{font-size:13px;margin-top:10px;min-height:18px}.ok{color:#078354}.err{color:#cb3150}
+/* App layout */
+.app-shell{display:grid;grid-template-columns:235px minmax(0,1fr);max-width:1500px;margin:0 auto;min-height:calc(100vh - 76px);padding:22px clamp(12px,2.4vw,34px);gap:22px}
+.sidebar{align-self:start;position:sticky;top:98px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:17px 12px;box-shadow:var(--shadow)}
+.side-label{font-size:10px;color:#aaa0bd;font-weight:900;letter-spacing:1.6px;padding:12px 12px 8px}.side-link{display:flex;align-items:center;gap:12px;padding:12px;border-radius:13px;color:#655c78;text-decoration:none;font-size:13px;font-weight:800;margin:3px 0;transition:.2s}.side-link:hover,.side-link.active{background:linear-gradient(110deg,#f3eaff,#faf4ff);color:#6420ca}.side-icon{width:28px;height:28px;display:grid;place-items:center;background:#f6f1ff;border-radius:9px;font-size:15px}.side-help{margin:18px 4px 3px;padding:14px;border-radius:15px;background:linear-gradient(145deg,#f1e7ff,#fbf4ff);font-size:12px;color:#685a82;line-height:1.55}.side-help b{display:block;color:#5d20bc;margin-bottom:5px}
+.content{min-width:0}.page-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 18px;flex-wrap:wrap}.page-head h1{font-size:26px;margin:0 0 3px;letter-spacing:-.7px}.page-head p{margin:0;color:var(--muted);font-size:13px}
+.hero{position:relative;overflow:hidden;border-radius:25px;padding:26px clamp(20px,3vw,34px);color:#fff;background:linear-gradient(112deg,#4b10b8,#7725d7 60%,#ad45e5);box-shadow:0 15px 30px #6921c52a;display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:19px}
+.hero:before{content:"";position:absolute;width:250px;height:250px;border-radius:50%;border:1px solid #ffffff25;right:100px;top:-160px}.hero:after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;background:#ffffff0d;right:30px;bottom:-110px}
+.hero h2{font-size:clamp(21px,3vw,30px);line-height:1.18;margin:0 0 8px;max-width:520px}.hero p{margin:0;color:#eadcff;font-size:13px;max-width:520px;line-height:1.6}.hero-art{font-size:66px;flex:none;position:relative;z-index:1;filter:drop-shadow(0 10px 12px #2d075d55);animation:float 4s ease-in-out infinite}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:20px}.stat{position:relative;overflow:hidden;min-height:122px;border-radius:19px;padding:17px 17px 15px;background:#fff;border:1px solid var(--line);box-shadow:0 8px 24px #4a20840b;animation:rise .55s both}.stat:nth-child(2){animation-delay:.05s}.stat:nth-child(3){animation-delay:.1s}.stat:nth-child(4){animation-delay:.15s}.stat:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;right:-28px;bottom:-38px;background:var(--glow,#f0e4ff)}
+.stat-top{display:flex;align-items:center;justify-content:space-between;gap:5px}.stat-icon{width:35px;height:35px;display:grid;place-items:center;border-radius:11px;background:var(--glow,#f0e4ff);color:var(--accent,#6b20ca);font-size:18px}.stat-label{font-size:12px;color:#827b91;font-weight:800}.stat b{display:block;font-size:27px;margin-top:10px;line-height:1.1;letter-spacing:-.6px}.stat.pink{--accent:#bd38a9;--glow:#fae8f8}.stat.green{--accent:#138b68;--glow:#e4f8ef}.stat.blue{--accent:#247bc9;--glow:#e5f2ff}.stat.orange{--accent:#d37a20;--glow:#fff1dd}
+.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(17px,2.4vw,24px);box-shadow:var(--shadow);margin-bottom:18px;scroll-margin-top:96px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:13px}.panel h2{font-size:18px;margin:0;letter-spacing:-.3px}.panel-sub{font-size:12px;color:#8b839a;margin-top:5px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.field.full{grid-column:1/-1}.field textarea{resize:vertical;min-height:78px}.form-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.product-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:15px 0}.search-wrap{width:min(310px,100%);position:relative}.search-input{padding:11px 14px;border-radius:12px;font-size:13px}.table-wrap{overflow-x:auto;border:1px solid #eee8f7;border-radius:15px}table{width:100%;border-collapse:collapse;min-width:610px;font-size:13px}th,td{text-align:left;padding:13px 12px;border-bottom:1px solid #f0ebf7;vertical-align:middle}th{background:#faf8ff;color:#777086;font-size:11px;letter-spacing:.4px;text-transform:uppercase}tbody tr:hover{background:#fcfaff}tbody tr:last-child td{border-bottom:0}.thumb{width:54px;height:54px;object-fit:cover;border-radius:12px;background:#f2edf9;border:1px solid #eee5f8}.product-name{font-weight:850;color:#2a2140}.product-cat{display:block;color:#9991a8;font-size:11px;margin-top:4px}.price{color:#6320c5;font-weight:900;white-space:nowrap}.stock-pill{display:inline-block;border-radius:999px;padding:5px 9px;font-weight:850;font-size:11px;background:#eaf8f1;color:#16815e}.stock-pill.low{background:#fff0dc;color:#b56a15}.row-actions{display:flex;gap:7px;flex-wrap:wrap}
+.notice{display:flex;gap:12px;align-items:flex-start;padding:15px;border:1px dashed #d8c8f0;border-radius:15px;background:#faf7ff;color:#6e6384;font-size:12px;line-height:1.6}.notice b{color:#5b20bb}.footer-note{text-align:center;color:#a19aae;font-size:11px;padding:7px 0 20px}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@media(max-width:1050px){.app-shell{grid-template-columns:190px minmax(0,1fr);gap:14px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.topbar{height:66px;padding:0 13px}.brand-name{font-size:17px}.brand-mark{width:38px;height:38px}.brand-sub{font-size:9px}.admin-chip{display:none}.app-shell{display:block;padding:13px 11px}.sidebar{position:static;display:flex;overflow-x:auto;gap:5px;padding:7px;margin-bottom:14px;border-radius:15px}.side-label,.side-help{display:none}.side-link{white-space:nowrap;padding:9px 11px;margin:0;gap:7px;font-size:11px}.side-icon{width:24px;height:24px}.page-head h1{font-size:22px}.hero{padding:21px;border-radius:20px}.hero-art{font-size:48px}.stats{gap:9px}.stat{min-height:108px;padding:13px;border-radius:16px}.stat b{font-size:23px}.stat-label{font-size:11px}.panel{border-radius:18px;padding:16px}.login-card{grid-template-columns:1fr;max-width:480px}.login-art{min-height:210px;padding:25px}.art-title{font-size:26px}.art-basket{font-size:62px;position:absolute;right:22px;bottom:18px}.login-art .art-note{max-width:250px;font-size:12px}.login-form{padding:26px}.login-wrap{min-height:calc(100vh - 66px)}}
+@media(max-width:420px){.hero-art{font-size:39px}.hero p{font-size:12px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{min-height:101px}.stat b{font-size:21px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.top-actions .btn{padding:9px 10px;font-size:12px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">♧</div>
+    <div><div class="brand-name">DealNexa <span>BD</span></div><div class="brand-sub">ADMIN CONTROL CENTER</div></div>
+  </div>
+  <div class="top-actions"><span class="admin-chip">✦ STORE ADMIN</span><button id="logoutBtn" class="btn btn-soft hidden">↪ Logout</button></div>
+</header>
+
+<section id="loginCard" class="login-wrap">
+  <div class="login-card">
+    <div class="login-art">
+      <div><div class="brand-sub" style="color:#e5d5ff">DEALNEXA BD • PRIVATE AREA</div><div class="art-title" style="margin-top:15px">Manage your store.<br><span>Grow with confidence.</span></div><p class="art-note" style="margin-top:13px">পণ্য, দাম ও স্টক এক জায়গা থেকেই নিয়ন্ত্রণ করুন।</p></div>
+      <div class="art-basket">🛍️</div>
+    </div>
+    <div class="login-form">
+      <div class="eyebrow">Welcome back</div><h1>Admin Login</h1><p class="muted">শুধু অনুমোদিত অ্যাডমিন অ্যাকাউন্ট দিয়ে প্রবেশ করুন।</p>
+      <div class="field"><label for="email">Admin Email</label><input id="email" type="email" autocomplete="username" placeholder="আপনার admin email"></div>
+      <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="আপনার পাসওয়ার্ড"></div>
+      <button id="loginBtn" class="btn btn-primary login-submit">Login to Dashboard <span>→</span></button><div id="loginMessage"></div>
+      <p class="muted" style="font-size:11px;margin-top:20px">🔒 আপনার অ্যাডমিন অ্যাকাউন্ট দিয়ে নিরাপদে প্রবেশ করুন।</p>
+    </div>
+  </div>
+</section>
+
+<section id="app" class="app-shell hidden">
+  <aside class="sidebar">
+    <div class="side-label">MAIN MENU</div>
+    <a class="side-link active" href="#dashboardTop"><span class="side-icon">▦</span> Overview</a>
+    <a class="side-link" href="#addProductSection"><span class="side-icon">＋</span> Add Product</a>
+    <a class="side-link" href="#productListSection"><span class="side-icon">▤</span> Product List</a>
+    <div class="side-label">STORE</div>
+    <a class="side-link" href="#stockNotice"><span class="side-icon">◈</span> Stock Guide</a>
+    <div class="side-help"><b>DealNexa BD</b>পণ্যের তথ্য সঠিক রাখুন। পরিবর্তনের পর Refresh করে তালিকা যাচাই করুন।</div>
+  </aside>
+
+  <main class="content">
+    <div class="page-head" id="dashboardTop"><div><h1>Dashboard Overview</h1><p>আপনার অনলাইন স্টোরের পণ্য ও স্টক এক নজরে</p></div><button id="refreshBtn" class="btn btn-light">⟳ Refresh Data</button></div>
+    <section class="hero">
+      <div><div class="eyebrow" style="color:#f3dfff">YOUR STORE • YOUR CONTROL</div><h2>Welcome to your<br>DealNexa BD Dashboard</h2><p>পণ্য যোগ করুন, মূল্য পরিবর্তন করুন এবং স্টক সবসময় আপডেট রাখুন।</p></div><div class="hero-art">🛒</div>
+    </section>
+
+    <section class="stats" aria-label="Store statistics">
+      <div class="stat pink"><div class="stat-top"><span class="stat-label">মোট পণ্য</span><span class="stat-icon">▣</span></div><b id="totalProducts">0</b></div>
+      <div class="stat green"><div class="stat-top"><span class="stat-label">স্টক আছে</span><span class="stat-icon">✓</span></div><b id="inStock">0</b></div>
+      <div class="stat blue"><div class="stat-top"><span class="stat-label">Low Stock (৫ বা কম)</span><span class="stat-icon">⚑</span></div><b id="lowStock">0</b></div>
+      <div class="stat orange"><div class="stat-top"><span class="stat-label">মোট স্টক ইউনিট</span><span class="stat-icon">▦</span></div><b id="totalUnits">0</b></div>
+    </section>
+
+    <section class="panel" id="addProductSection">
+      <div class="panel-head"><div><h2 id="formTitle">＋ নতুন পণ্য যোগ করুন</h2><div class="panel-sub">পণ্যের তথ্য পূরণ করে ওয়েবসাইটে প্রকাশ করুন</div></div><button id="resetBtn" class="btn btn-soft btn-small">Reset Form</button></div>
+      <form id="productForm">
+        <input type="hidden" id="productId">
+        <div class="form-grid">
+          <div class="field"><label for="name">পণ্যের নাম *</label><input id="name" required maxlength="120" placeholder="যেমন: Classic Hoodie"></div>
+          <div class="field"><label for="category">ক্যাটাগরি</label><input id="category" placeholder="যেমন: Winter Collection"></div>
+          <div class="field"><label for="price">বিক্রয় মূল্য (৳) *</label><input id="price" type="number" min="0" step="1" required placeholder="900"></div>
+          <div class="field"><label for="stock">স্টক সংখ্যা *</label><input id="stock" type="number" min="0" step="1" required placeholder="5"></div>
+          <div class="field"><label for="sizes">সাইজ (কমা দিয়ে লিখুন)</label><input id="sizes" placeholder="M, L, XL"></div>
+          <div class="field"><label for="image">ছবির URL</label><input id="image" type="url" placeholder="https://...jpg"></div>
+          <div class="field full"><label for="description">বর্ণনা (ঐচ্ছিক)</label><textarea id="description" rows="3" placeholder="পণ্যের সংক্ষিপ্ত বিবরণ"></textarea></div>
+        </div>
+        <div class="form-actions"><button id="saveBtn" type="submit" class="btn btn-primary">✓ পণ্য সংরক্ষণ করুন</button><button type="button" id="cancelEditBtn" class="btn btn-light" onclick="document.getElementById('resetBtn').click()">Cancel</button></div>
+        <div id="formMessage"></div>
+      </form>
+    </section>
+
+    <section class="panel" id="productListSection">
+      <div class="panel-head"><div><h2>▤ পণ্যের তালিকা</h2><div class="panel-sub">Firestore-এ সংরক্ষিত পণ্য দেখুন, এডিট বা ডিলিট করুন</div></div><span class="admin-chip">LIVE PRODUCT DATA</span></div>
+      <div class="product-toolbar"><div class="search-wrap"><input id="search" class="search-input" placeholder="⌕  পণ্যের নাম খুঁজুন..."></div><span class="muted" style="font-size:11px">Edit / Delete করতে ডান পাশের বাটন ব্যবহার করুন</span></div>
+      <div class="table-wrap"><table><thead><tr><th>ছবি</th><th>পণ্যের নাম</th><th>দাম</th><th>স্টক</th><th>কাজ</th></tr></thead><tbody id="productRows"><tr><td colspan="5">পণ্য লোড হচ্ছে...</td></tr></tbody></table></div>
+    </section>
+
+    <section class="panel" id="stockNotice">
+      <div class="panel-head"><h2>অর্ডার ও স্টোর নোট</h2><span class="admin-chip">INFO</span></div>
+      <div class="notice"><span style="font-size:22px">ⓘ</span><div><b>অর্ডার ম্যানেজমেন্ট এখনো সংযুক্ত নয়।</b><br>বর্তমান ওয়েবসাইটে অর্ডার WhatsApp-এ পাঠানো হয়; Firestore-এ অর্ডার সংরক্ষিত হয় না। তাই এই প্যানেলে অর্ডার তালিকা বা অর্ডার স্ট্যাটাস দেখানো হচ্ছে না। অর্ডার ম্যানেজমেন্ট চালু করতে মূল ওয়েবসাইটের order() ফাংশনে অর্ডার Firestore-এ সেভ করার ব্যবস্থা যোগ করতে হবে।</div></div>
+      <div id="globalMessage"></div>
+    </section>
+    <div class="footer-note">© DealNexa BD • Admin Control Center</div>
+  </main>
+</section>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import { getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc, doc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCetkVvPpOkDXTzrAe7TUuMkDJt45080u4",
+  authDomain: "dealnexa-bd.firebaseapp.com",
+  projectId: "dealnexa-bd",
+  storageBucket: "dealnexa-bd.firebasestorage.app",
+  messagingSenderId: "300073034500",
+  appId: "1:300073034500:web:c492db4ecab15d5993a651",
+  measurementId: "G-YQR9FCF5J9"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+const $ = id => document.getElementById(id);
+let products = [];
+
+function message(id, text, good=false){ const el=$(id); el.textContent=text; el.className=good?'ok':'err'; }
+function money(n){return '৳'+Number(n||0).toLocaleString('en-BD')}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+onAuthStateChanged(auth, user => {
+  $('loginCard').classList.toggle('hidden',!!user);
+  $('app').classList.toggle('hidden',!user);
+  $('logoutBtn').classList.toggle('hidden',!user);
+  if(user) loadProducts();
+});
+$('loginBtn').addEventListener('click', async()=>{
+  const email=$('email').value.trim(), password=$('password').value;
+  if(!email||!password){message('loginMessage','ইমেইল ও পাসওয়ার্ড দিন।');return}
+  $('loginBtn').disabled=true;
+  try{await signInWithEmailAndPassword(auth,email,password);message('loginMessage','লগইন সফল হয়েছে।',true)}
+  catch(e){message('loginMessage','লগইন হয়নি: '+(e.code||e.message))}
+  finally{$('loginBtn').disabled=false}
+});
+$('logoutBtn').addEventListener('click',()=>signOut(auth));
+$('refreshBtn').addEventListener('click',loadProducts);
+$('search').addEventListener('input',renderRows);
+$('resetBtn').addEventListener('click',resetForm);
+
+async function loadProducts(){
+  $('productRows').innerHTML='<tr><td colspan="5">লোড হচ্ছে...</td></tr>';
+  try{
+    const snap=await getDocs(collection(db,'products'));
+    products=snap.docs.map(d=>({id:d.id,...d.data()}));
+    $('totalProducts').textContent=products.length;
+    $('inStock').textContent=products.filter(p=>Number(p.stock??5)>0).length;
+    $('lowStock').textContent=products.filter(p=>Number(p.stock??5)<=5).length;
+    $('totalUnits').textContent=products.reduce((sum,p)=>sum+Math.max(0,Number(p.stock??5)||0),0).toLocaleString('en-BD');
+    renderRows();
+  }catch(e){$('productRows').innerHTML='<tr><td colspan="5">ডেটা লোড হয়নি: '+esc(e.message)+'</td></tr>'}
+}
+function renderRows(){
+  const q=$('search').value.trim().toLowerCase();
+  const list=products.filter(p=>String(p.name||'').toLowerCase().includes(q));
+  if(!list.length){$('productRows').innerHTML='<tr><td colspan="5">কোনো পণ্য পাওয়া যায়নি।</td></tr>';return}
+  $('productRows').innerHTML=list.map(p=>`<tr>
+    <td>${p.image||p.imageUrl||p.img||p.photo?`<img class="thumb" src="${esc(p.image||p.imageUrl||p.img||p.photo)}" alt="">`:'—'}</td>
+    <td><b>${esc(p.name||'নাম নেই')}</b><br><small>${esc(p.category||'')}</small></td>
+    <td class="price">${money(p.price)}</td><td><span class="stock-pill ${Number(p.stock??5)<=5?'low':''}">${esc(p.stock??5)} in stock</span></td>
+    <td><div class="row-actions"><button class="btn btn-soft btn-small" data-edit="${esc(p.id)}">Edit</button><button class="btn btn-danger btn-small" data-delete="${esc(p.id)}">Delete</button></div></td>
+  </tr>`).join('');
+  $('productRows').querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>editProduct(b.dataset.edit)));
+  $('productRows').querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>removeProduct(b.dataset.delete)));
+}
+function resetForm(){
+  $('productForm').reset();$('productId').value='';$('formTitle').textContent='নতুন পণ্য যোগ করুন';$('saveBtn').textContent='পণ্য সংরক্ষণ করুন';$('formMessage').textContent='';
+}
+function editProduct(id){
+  const p=products.find(x=>x.id===id);if(!p)return;
+  $('productId').value=p.id;$('name').value=p.name||'';$('category').value=p.category||'';
+  $('price').value=p.price??'';$('stock').value=p.stock??5;
+  $('sizes').value=Array.isArray(p.sizes)?p.sizes.join(', '):(p.sizes||p.size||'');
+  $('image').value=p.image||p.imageUrl||p.img||p.photo||'';
+  $('description').value=p.description||'';
+  $('formTitle').textContent='পণ্য এডিট করুন';$('saveBtn').textContent='পরিবর্তন সংরক্ষণ করুন';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('productForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const id=$('productId').value;
+  const data={name:$('name').value.trim(),category:$('category').value.trim()||'General',
+    price:Number($('price').value),stock:Number($('stock').value),
+    sizes:$('sizes').value.split(',').map(x=>x.trim()).filter(Boolean),
+    image:$('image').value.trim(),description:$('description').value.trim(),updatedAt:serverTimestamp()};
+  if(!data.name||!Number.isFinite(data.price)||!Number.isFinite(data.stock)||data.price<0||data.stock<0){message('formMessage','সঠিক নাম, দাম ও স্টক দিন।');return}
+  $('saveBtn').disabled=true;
+  try{
+    if(id) await updateDoc(doc(db,'products',id),data);
+    else await addDoc(collection(db,'products'),{...data,createdAt:serverTimestamp()});
+    message('formMessage',id?'পণ্য আপডেট হয়েছে।':'নতুন পণ্য যোগ হয়েছে।',true);
+    resetForm();await loadProducts();
+  }catch(err){message('formMessage','সংরক্ষণ হয়নি: '+err.message)}
+  finally{$('saveBtn').disabled=false}
+});
+async function removeProduct(id){
+  const p=products.find(x=>x.id===id);
+  if(!p||!confirm(`"${p.name}" পণ্যটি ডিলিট করবেন?`))return;
+  try{await deleteDoc(doc(db,'products',id));await loadProducts();message('globalMessage','পণ্য ডিলিট হয়েছে।',true)}
+  catch(e){message('globalMessage','ডিলিট হয়নি: '+e.message)}
+}
+</script>
+</body>
+</html>
